@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Copilot</string>
+    <string name="trigger_service_description">
+        Lets Copilot use the shoulder triggers (or volume keys) as a push-to-talk
+        button. No screen content is read by this service.
+    </string>
+</resources>

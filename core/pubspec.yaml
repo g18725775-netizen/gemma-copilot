@@ -1,0 +1,17 @@
+name: kitt
+description: >-
+  Agent core for the gemma-kitt phone butler: tool-call parsing (tolerant of
+  Gemma's prompt-based tool calling), agent loop with guardrails, Mobilerun
+  Portal client, a11y-tree resolution, per-app macros (Viber/Messenger), and
+  notification announcement rules. Pure Dart - no Flutter dependency - so the
+  whole loop is unit-testable off-device.
+version: 0.1.0
+environment:
+  sdk: ^3.4.0
+
+dependencies:
+  http: ^1.2.0
+
+dev_dependencies:
+  test: ^1.25.0
+  lints: ^4.0.0
