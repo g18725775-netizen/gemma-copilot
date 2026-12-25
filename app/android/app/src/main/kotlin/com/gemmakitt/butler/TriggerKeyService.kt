@@ -5,16 +5,15 @@ import android.view.KeyEvent
 
 /**
  * Global hardware-key capture (accessibility key filtering) used for
- * push-to-talk. The Black Shark 4's magnetic pop-up shoulder triggers report
- * as key events; verify their exact keycodes on-device (log below) and add
- * them to TRIGGER_KEYCODES. Volume-down is enabled by default as a reliable
- * fallback PTT key.
+ * push-to-talk. Volume-down is enabled by default as a reliable PTT key on
+ * Android phones; you can add device-specific hardware keycodes to
+ * TRIGGER_KEYCODES after checking the keycode logs on your device.
  */
 class TriggerKeyService : AccessibilityService() {
 
     companion object {
-        // TODO(device): run M0 harness, read logged keycodes from the
-        // shoulder triggers, append them here.
+        // TODO(device): optionally append device-specific hardware PTT
+        // keycodes here.
         val TRIGGER_KEYCODES = setOf(KeyEvent.KEYCODE_VOLUME_DOWN)
     }
 

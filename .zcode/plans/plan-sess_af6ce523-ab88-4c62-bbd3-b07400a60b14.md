@@ -1,4 +1,4 @@
-# gemma-kitt v2.1 — LiteRT-LM butler on Black Shark 4 (adds Viber/Messenger + voice notifications)
+# gemma-kitt v2.1 — LiteRT-LM butler on Android phones (adds Viber/Messenger + voice notifications)
 
 ## Architecture (unchanged from v2)
 Flutter butler app embedding LiteRT-LM (Gemma 4 E2B `.litertlm`, E4B optional on 12 GB) via the Gilbeot-style flutter_gemma fork (MTP + LoRA FFI fixes); Mobilerun Portal APK for accessibility-based phone control (localhost:8080, Bearer); native permissions for SMS/telephony; Vosk wake word + STT, system TTS; fully offline after model download. No Termux, no ADB, no PC after one-time setup.
@@ -11,7 +11,7 @@ Flutter butler app embedding LiteRT-LM (Gemma 4 E2B `.litertlm`, E4B optional on
 - **M4 — SMS/telephony:** native-permission SMS read/send, contacts, dial; cellular call answering via TelecomManager with Portal tap-Answer fallback; spoken confirmation + allowlist; kill switch.
 - **M5 — Notification voice readout (NEW):** NotificationListenerService in the butler app; allowlist filter (Viber, Messenger, SMS, missed calls); TTS announcement rules (sender-only vs full text, per-chat cooldown, DND respect, history log for "what did I miss?"); voice reply hand-off to M6 macros. Tier-1: works on CPU-only.
 - **M6 — Viber/Messenger integration (NEW):** per-app scripted macros via Portal — send message, reply to notification, open conversation, outgoing VoIP call; incoming VoIP call answering via a11y tap or swipe (per-app scripts, version-dependent — test on device); LLM extracts intent only, macros execute. Estimated ~10–20 s per voice-commanded send on GPU path.
-- **M7 — Hardware perks:** shoulder-trigger push-to-talk via AccessibilityService onKeyEvent (verify in M0); JoyUI battery exemptions; one-time setup runbook (Portal + butler APK + accessibility + notification access + battery toggles) via OTG mouse or one scrcpy session.
+- **M7 — Hardware perks:** hardware PTT key push-to-talk via AccessibilityService onKeyEvent (verify in M0); OEM battery exemptions; one-time setup runbook (Portal + butler APK + accessibility + notification access + battery toggles) via OTG mouse or one scrcpy session.
 
 ## Repo deliverables (D:\Sandbox\gemma-kitt)
 `app/` Flutter butler (voice loop, agent, Portal client, notification listener, telephony, app macros) · `bench/` M0 harness + results matrix · `flutter_gemma fork patches/` · `docs/SETUP.md` one-time runbook · `docs/ROADMAP.md` tiered features vs benchmark results · `tests/` agent-loop + macro unit tests against mocked Portal and stubbed LM.

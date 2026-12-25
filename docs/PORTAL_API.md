@@ -1,4 +1,4 @@
-# Portal local API — verified against v0.7.25 on the Black Shark 4
+# Portal local API — verified against v0.7.25 on Android
 
 Verified live on 2026-09-01 (`core/tool/portal_probe.dart` + Portal source
 `ActionDispatcher.kt`/`ApiHandler.kt`). The core client implements exactly

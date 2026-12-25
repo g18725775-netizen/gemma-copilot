@@ -3,14 +3,14 @@ name: gemma-kitt-voice-butler
 description: >-
   Guide, architecture patterns, and troubleshooting runbooks for developing, debugging,
   and deploying the offline on-device KITT voice butler (Vosk wake word & STT, LiteRT-LM
-  Gemma 4 E2B, Mobilerun Portal accessibility service) on Android devices (e.g. Black Shark 4 / JoyUI).
+  Gemma 4 E2B, Mobilerun Portal accessibility service) on Android phones.
   Covers audio pipeline synchronization, silence detection state machines, acoustic feedback suppression,
   hardware mic routing, and zero-touch ADB operations.
 ---
 
 # Gemma KITT: Offline On-Device Voice Butler Engineering Guide
 
-This skill documents the engineering patterns, failure modes, and operational runbooks for developing, debugging, and deploying **KITT**—a hands-free, fully offline on-device AI butler running on Android (specifically tested on the Black Shark 4 under JoyUI / Android 11 with dead touchscreen).
+This skill documents the engineering patterns, failure modes, and operational runbooks for developing, debugging, and deploying **KITT**—a hands-free, fully offline on-device AI butler running on Android phones.
 
 ---
 
@@ -18,7 +18,7 @@ This skill documents the engineering patterns, failure modes, and operational ru
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│ Android Device (Black Shark 4 / JoyUI, Android 11)                          │
+│ Android Device (Android 10+ phone)                                         │
 │                                                                             │
 │  KITT App (Flutter 3.47 + Kotlin Native Service)                            │
 │   ├── Audio Input: AudioRecord (VOICE_RECOGNITION, 16 kHz 16-bit Mono)      │
@@ -116,7 +116,7 @@ am start -n com.gemmakitt.butler/.MainActivity
 ```
 
 ### Step 5: Start Voice Service via UI Tap
-Dump UI and tap the "Start voice" button (on a 1080x2400 Black Shark 4 screen, coordinates are `(887, 432)`):
+Dump UI and tap the "Start voice" button (adjust coordinates for your device resolution; example 1080x2400):
 ```powershell
 & "D:\Sandbox\platform-tools\adb.exe" shell "input tap 887 432"
 ```

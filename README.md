@@ -1,7 +1,7 @@
 # gemma-kitt — an on-device butler for Android phones
 
-KITT is a hands-free, fully offline voice butler that lives on one phone:
-a Black Shark 4 (12 GB). It listens for its wake word, understands requests
+KITT is a hands-free, fully offline voice butler that runs on Android
+phones (6–12 GB RAM recommended). It listens for its wake word, understands requests
 with **Gemma 4 E2B running locally via LiteRT-LM**, and acts on the phone
 through the **Mobilerun Portal** accessibility service, native SMS/telephony
 permissions, and scripted UI macros for **Viber and Messenger**. It announces
@@ -9,9 +9,8 @@ incoming messages by voice. No Termux, no ADB loop, no cloud, no touchscreen
 required after a one-time setup.
 
 Built with the technique proven by the [Gilbeot](https://github.com/psymon-ai/gilbeot-public)
-project (Gemma 4 + LiteRT-LM on a Galaxy S10e), adapted to the Black Shark 4
-— which, unlike the S10e, has an Adreno GPU that can take LiteRT-LM's OpenCL
-fast path.
+project (Gemma 4 + LiteRT-LM on a Galaxy S10e), adapted for modern Android
+phones with optional Adreno/GPU OpenCL acceleration when supported by LiteRT-LM.
 
 ```
 ┌────────────────────────── the phone, nothing else ─────────────────────────┐
@@ -25,7 +24,7 @@ fast path.
 │   ├─ NotificationListenerService ──► allowlist ──► spoken announcements     │
 │   └─ Vosk wake word ("KITT") + STT on a wired-headset mic (3.5 mm)          │
 │  Mobilerun Portal (accessibility service, Bearer token, no root)            │
-│  Shoulder triggers / volume key = push-to-talk                              │
+│  Hardware / volume key = push-to-talk                                       │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -65,7 +64,7 @@ flutter build apk --release
 - **Written, needs on-device verification:** flutter_gemma adapter (fork API
   alignment), Vosk service details, Portal endpoint paths (centralized in
   `PortalRoutes` for quick adjustment), Viber/Messenger label candidates,
-  shoulder-trigger keycodes, and the M0 backend matrix.
+  hardware PTT keycodes, and the M0 backend matrix.
 
 Start at [docs/SETUP.md](docs/SETUP.md), then [bench/BENCH_PLAN.md](bench/BENCH_PLAN.md),
 then [docs/ROADMAP.md](docs/ROADMAP.md).

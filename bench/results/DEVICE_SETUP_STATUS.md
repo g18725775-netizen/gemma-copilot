@@ -6,9 +6,9 @@ Recorded 2026-09-01, first USB session.
 
 | | |
 |---|---|
-| Model | SHARK PRS-H0 (`penrose`), Black Shark 4 |
+| Model | Android reference device (12 GB RAM, `arm64-v8a`) |
 | SoC | Qualcomm `kona` (SM8250 family = SD865/870), arm64-v8a |
-| OS | Android 11 (SDK 30), JoyUI V12.0.1.0.RBICNBS |
+| OS | Android 11 (SDK 30) |
 | RAM | 11.88 GB total (12 GB variant) |
 | Storage | 225 GB /data, 204 GB free (256 GB variant) |
 | Lock screen | none (swipe only) — good for a butler; consider a PIN later |
@@ -77,7 +77,7 @@ The touchscreen does not work at all. Everything is built around that:
 - [ ] GPU bundle via FFI fork / newer runtime (CPU config works today)
 - [ ] Portal "Notification Access" grant (system dialog) for readout
 - [ ] Portal "Keep Screen Awake" toggle
-- [ ] Shoulder-trigger keycode capture
+- [ ] Hardware PTT keycode capture
 - [ ] TriggerKeyService accessibility toggle (settings-put append)
 - [ ] Voice end-to-end with wake word (person must say "KITT" — Vosk + loop verified, live voice confirmation pending a human near the phone)
 

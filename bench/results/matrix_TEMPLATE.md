@@ -1,4 +1,4 @@
-# M0 results — Black Shark 4 (Snapdragon 870 / Adreno 650)
+# M0 results — Android device template (fill CPU/GPU specs)
 
 Fill after running `bench/BENCH_PLAN.md`. Copy this file to
 `matrix-<date>.md` and keep the newest at `matrix.md`.
@@ -23,7 +23,7 @@ Fill after running `bench/BENCH_PLAN.md`. Copy this file to
 |---|---|---|---|
 | E4B, best config | _ | _ | _ |
 
-## Shoulder-trigger keycodes (M0 log capture)
+## Hardware PTT keycodes (M0 log capture)
 
 | device | keycode | scancode |
 |---|---|---|

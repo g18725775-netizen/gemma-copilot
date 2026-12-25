@@ -37,7 +37,7 @@ dependency_overrides:
 ## On-device verification checklist
 
 - [ ] `flutter build apk --release` succeeds against the fork
-- [ ] engine reports `backend=gpu` (OpenCL) on the Black Shark 4, or the
+- [ ] engine reports `backend=gpu` (OpenCL) on supported Android devices, or the
       documented OpenGL fallback if the OpenCL ICD fails to load
       (google-ai-edge/LiteRT-LM#2292)
 - [ ] MTP toggle changes decode tok/s by ~1.5x or more (GPU only)

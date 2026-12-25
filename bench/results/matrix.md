@@ -1,4 +1,4 @@
-# M0 results — Black Shark 4 (Snapdragon 870 / Adreno 650)
+# M0 results — Android reference device (Snapdragon 870 / Adreno 650)
 
 Recorded 2026-09-01/02, first on-device session.
 
@@ -18,7 +18,7 @@ Recorded 2026-09-01/02, first on-device session.
 
 ## On-device gotchas learned (2026-09-01/02)
 
-1. `File.existsSync()` from Dart cannot see `Android/data/<pkg>/files` paths on this JoyUI build → model install goes through flutter_gemma's own downloader; `adb push` + fromFile is unreliable via literal paths.
+1. `File.existsSync()` from Dart cannot see `Android/data/<pkg>/files` paths on some Android 11+ scoped-storage builds → model install goes through flutter_gemma's own downloader; `adb push` + fromFile is unreliable via literal paths.
 2. **flutter_gemma 0.14.5 → 1.7.0 upgrade fixed the CPU prefill** — version skew, not hardware. 1.x is modular: register `LiteRtLmEngine()` from `flutter_gemma_litertlm` via `FlutterGemma.initialize(inferenceEngines: ...)`, and pass `fileType: ModelFileType.litertlm` to `installModel` and `createModel`.
 3. `pm clear` wipes runtime permissions — re-run the `pm grant` loop after.
 4. EventChannel sinks must post to the main looper (native crash otherwise).
@@ -32,7 +32,7 @@ Recorded 2026-09-01/02, first on-device session.
 |---|---|---|---|
 | E4B, best config | _ | _ | _ |
 
-## Shoulder-trigger keycodes (M0 log capture)
+## Hardware PTT keycodes (M0 log capture)
 
 | device | keycode | scancode |
 |---|---|---|

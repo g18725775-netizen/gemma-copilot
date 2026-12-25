@@ -1,6 +1,6 @@
 # M0 — Go/no-go benchmark plan
 
-**Question:** does the Black Shark 4's Adreno 650 take the LiteRT-LM GPU
+**Question:** does an Adreno/OpenCL-capable Android phone take the LiteRT-LM GPU
 (OpenCL) path, and is MTP a win or a loss on each backend? Gilbeot's method
 on the S10e/S23: measure, then hard-disable what hurts.
 

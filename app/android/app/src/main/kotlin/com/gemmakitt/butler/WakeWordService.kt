@@ -29,8 +29,8 @@ import org.vosk.android.StorageService
  *                when pushed, else the small model) for one utterance
  *                (8 s budget), emitted as a 'transcript' event.
  *
- * Mic preference: wired headset (Black Shark 4 keeps its 3.5 mm jack), so
- * the always-on mic is not the phone's own.
+ * Mic preference: external headset mic when connected (Bluetooth SCO, wired
+ * headset, or USB headset), otherwise the phone's built-in microphone.
  */
 class WakeWordService : Service() {
 

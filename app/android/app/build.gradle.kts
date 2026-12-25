@@ -16,7 +16,7 @@ android {
 
     defaultConfig {
         applicationId = "com.gemmakitt.butler"
-        // Black Shark 4 ships Android 11; LiteRT-LM and Portal need 10+.
+        // Android 11+ target; LiteRT-LM and Portal need Android 10+.
         minSdk = 29
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

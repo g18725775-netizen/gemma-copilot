@@ -1,6 +1,6 @@
 /// kitt_core - agent core for the gemma-kitt butler.
 ///
-/// The butler runs on-device (Black Shark 4) inside a Flutter app that embeds
+/// The butler runs on-device on Android phones inside a Flutter app that embeds
 /// LiteRT-LM (Gemma 4 E2B/E4B `.litertlm`). Everything in this package is the
 /// model-independent brain: parsing tool calls out of Gemma's often-messy
 /// output, executing tools through Mobilerun Portal or native Android

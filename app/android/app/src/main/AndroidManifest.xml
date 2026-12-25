@@ -64,7 +64,7 @@
             </intent-filter>
         </service>
 
-        <!-- Shoulder-trigger / volume-key push-to-talk capture -->
+        <!-- Hardware / volume-key push-to-talk capture -->
         <service
             android:name=".TriggerKeyService"
             android:exported="false"

@@ -42,7 +42,7 @@ class PhoneState {
 }
 
 /// Centralized endpoint paths — verified against Portal v0.7.25 on-device
-/// (Black Shark 4, 2026-09).
+/// (Android, verified 2026-09).
 ///
 /// HTTP (port 8080, Bearer token): every response is an envelope
 /// `{"status":"success","result":<...>}`; `result` is often a JSON-encoded

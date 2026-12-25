@@ -1,4 +1,4 @@
-# KITT Setup — Black Shark 4 (one-time, then never touch it again)
+# KITT Setup — Android Phones (one-time, then hands-free)
 
 > **Status: the Portal half of this runbook is already DONE** (2026-09-01,
 > driven over adb with no touchscreen and no OTG mouse — see
@@ -10,7 +10,7 @@ straight into a listening butler with no screen interaction required.
 
 ## 0. What you need
 
-- Black Shark 4 (12 GB), charged, on Wi-Fi
+- Android phone (10+; 6–12 GB RAM recommended), charged, on Wi-Fi
 - For any remaining manual taps: an **OTG mouse**, **scrcpy from a PC**, or —
   as proven in this repo — plain **adb** (`uiautomator dump` + `input tap`
   drove the entire Portal setup)
@@ -38,7 +38,7 @@ Notifications (that flow needs no touch).
 | 2 | Open the **Portal app** | note the **auth token** shown on its main screen; leave its HTTP server enabled (port 8080) |
 | 3 | Settings → Apps → **KITT** → Permissions | allow SMS, Contacts, Phone, Microphone, Notifications (the app's setup screen can also request them) |
 | 4 | Settings → Notifications → **Notification access** (or Special app access) | grant KITT notification read access |
-| 5 | Settings → Battery → **Unmonitored apps** (JoyUI battery killer) | set KITT **and** Portal to *no restrictions*; allow autostart for both |
+| 5 | Settings → Battery → **Unmonitored apps** (OEM battery killer) | set KITT **and** Portal to *no restrictions*; allow autostart for both |
 | 6 | Open **KITT** | paste the Portal token, tap Save, tap *Load model* |
 
 For step 6's model: the engine looks for the Gemma 4 E2B bundle at
@@ -57,7 +57,7 @@ adb push gemma-4-E2B-it.litertlm \
 downloading from Hugging Face on the phone.
 
 Optionally (push-to-talk): Settings → Accessibility → **KITT trigger keys**
-→ enable. Verify the shoulder-trigger keycodes from the M0 log, then stop
+→ enable. Verify any custom hardware PTT keycodes from the M0 log, then stop
 using the mouse.
 
 ## 3. Vosk wake-word model (bundled asset) — and the full model you should push
@@ -99,7 +99,7 @@ before building. It unpacks to app storage on first run.
 
 ## 5. Troubleshooting
 
-- **After a reboot, KITT/Portal "deaf or blind" (JoyUI)**: this ROM can wipe
+- **After a reboot, KITT/Portal "deaf or blind" (OEM ROMs)**: some Android ROMs wipe
   the adb-written accessibility list on reboot (confirmed 2026-09-02). Also
   beware: tapping Portal's own "Enable Now" button OVERWRITES the list with
   only Portal's entry. Recovery (one paste, no touch):
@@ -123,7 +123,7 @@ before building. It unpacks to app storage on first run.
   slower OpenGL/CPU path. Report which one the benchmark screen shows.
 - **Wake word deaf** → wired headset plugged in? (preferred device is the
   3.5 mm mic when present.) Vosk model unpacked (log line `listening`)?
-- **SMS/calls rejected** → JoyUI sometimes revokes permissions after
+- **SMS/calls rejected** → some Android ROMs revoke permissions after
   updates; re-run KITT → Save/permission screen.
 - **MTP slower than CPU** → expected on CPU; keep `mtp: false` unless the
   benchmark proves GPU gains (Gilbeot saw MTP *hurt* on CPU).

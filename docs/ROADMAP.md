@@ -1,6 +1,6 @@
 # Roadmap — features vs. device reality
 
-Target: Black Shark 4 (SD870, Adreno 650, 12 GB LPDDR5, UFS 3.1,
+Target: Android phones (Android 10+; 6–12 GB RAM, e.g., Snapdragon 870 / Adreno 650 class). Baseline data from
 Android 12 max, 3.5 mm jack, pop-up shoulder triggers). Baseline data from
 Gilbeot's Galaxy S10e (CPU-only: ~50 s/photo, MTP disabled) and S23
 (GPU+MTP: ~12 s/photo, 52 tok/s decode on Adreno 740 per Google).
@@ -20,7 +20,7 @@ matrix (`bench/results/`).
 | Chat sends via Viber/Messenger macros | built, labels need on-device tuning | scripted Portal steps, self-heal via a11y tree |
 | Screen reading / UI control by voice | built | Portal a11y tree, tap-by-label |
 | Boot-to-listening, no-touch operation | built | BootReceiver + persistent services; touchscreen is fully dead on this unit — by design, not by limitation |
-| Push-to-talk (volume-down) | built, armed | physical press required; shoulder-trigger keycodes pending M0 log |
+| Push-to-talk (volume-down) | built, armed | physical press required; optional hardware PTT keycodes pending device log |
 
 ## Tier 2 — needs the M0 GPU verdict (Adreno 650 OpenCL)
 | Feature | Expected | Blocked on |
