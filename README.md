@@ -1,4 +1,4 @@
-# gemma-kitt — an on-device butler for a Black Shark 4
+# gemma-kitt — an on-device butler for Android phones
 
 KITT is a hands-free, fully offline voice butler that lives on one phone:
 a Black Shark 4 (12 GB). It listens for its wake word, understands requests
